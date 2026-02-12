@@ -1,0 +1,79 @@
+{
+  "name": "artchiu.simple-bookmarks",
+  "displayName": "Simple Bookmarks",
+  "description": "Simple bookmark extension for VS Code with customizable keybindings",
+  "version": "0.0.5",
+  "publisher": "Yu-Hsiung Chiu",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "simpleBookmarks.toggle",
+        "title": "Simple Bookmarks: Toggle Bookmark"
+      },
+      {
+        "command": "simpleBookmarks.next",
+        "title": "Simple Bookmarks: Next Bookmark"
+      },
+      {
+        "command": "simpleBookmarks.previous",
+        "title": "Simple Bookmarks: Previous Bookmark"
+      },
+      {
+        "command": "simpleBookmarks.clear",
+        "title": "Simple Bookmarks: Clear All Bookmarks"
+      },
+      {
+        "command": "simpleBookmarks.selectAll",
+        "title": "Simple Bookmarks: Select All Bookmarks"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "simpleBookmarks.toggle",
+        "key": "ctrl+f2",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "simpleBookmarks.next",
+        "key": "f2",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "simpleBookmarks.previous",
+        "key": "shift+f2",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "simpleBookmarks.clear",
+        "key": "ctrl+shift+f2",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "simpleBookmarks.selectAll",
+        "key": "alt+f2",
+        "when": "editorTextFocus"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "@types/vscode": "^1.74.0",
+    "typescript": "^5.0.0"
+  }
+}
